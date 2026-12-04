@@ -1,0 +1,21 @@
+{
+  "name": "photocenter-app",
+  "version": "1.0.0",
+  "description": "АРМ фотоцентра и полиграфических услуг — лабораторная работа №3 (слой представления)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mssql": "^10.0.2",
+    "swagger-ui-express": "^5.0.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

@@ -1,0 +1,6 @@
+const {test}=require('node:test'); const assert=require('node:assert/strict');const auth=require('../middleware/auth');
+test('hash has salt and verifies correct password',async()=>{const a=await auth.hashPassword('123456');const b=await auth.hashPassword('123456');assert.notEqual(a,b);assert.equal(await auth.verifyPassword('123456',a),true);assert.equal(await auth.verifyPassword('wrong',a),false);});
+test('legacy password support',async()=>{assert.equal(await auth.verifyPassword('demo','demo'),true);assert.equal(await auth.verifyPassword('other','demo'),false);});
+test('invalid hash rejected',async()=>{assert.equal(await auth.verifyPassword('x','scrypt$bad$bad'),false);});
+test('session cannot be forged, logout revokes token',()=>{const req={headers:{}};let cookie;const res={cookie:(n,v)=>cookie=n+'='+v,clearCookie:()=>{}};auth.setSession(req,res,{Роль:'Клиент'});const valid={headers:{cookie}};assert.equal(auth.sessionFor(valid).user.Роль,'Клиент');assert.equal(auth.sessionFor({headers:{cookie:'photocenter_session=forged'}}),null);auth.logout(valid,res);assert.equal(auth.sessionFor(valid),null);});
+test('cross-site POST denied',()=>{let status;auth.sameOrigin({method:'POST',headers:{origin:'http://evil.example'},protocol:'http',get:()=> 'localhost:3000'},{status(n){status=n;return this},json(){}},()=>assert.fail('allowed'));assert.equal(status,403);});
